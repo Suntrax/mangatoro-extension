@@ -13,15 +13,15 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.blissless.mangataro"
+    namespace = "com.blissless.mangataro.manga"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.blissless.mangataro"
+        applicationId = "com.blissless.mangataro.manga"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
     }
 
     signingConfigs {
