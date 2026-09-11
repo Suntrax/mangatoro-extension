@@ -95,7 +95,7 @@ object MangaTaroScraper {
         for ((index, ch) in ordered.withIndex()) {
             chapterList.add(mapOf(
                 "number" to normalizeChapterNumber(ch.optString("chapter", "")),
-                "title" to ch.optString("title", ""),
+                "title" to cleanTitle(ch.optString("title", "")),
                 "id" to ch.optString("id", ""),
                 "index" to index,
                 "pageCount" to 0
@@ -194,7 +194,7 @@ object MangaTaroScraper {
 
         val chapterObj = JSONObject()
         chapterObj.put("number", chapter.trim())
-        chapterObj.put("title", match.optString("title", ""))
+        chapterObj.put("title", cleanTitle(match.optString("title", "")))
         chapterObj.put("group", match.optString("group_name", ""))
         chapterObj.put("images", JSONArray(images))
 
@@ -345,6 +345,16 @@ object MangaTaroScraper {
         val num = raw.toDoubleOrNull() ?: return raw
         return if (num == num.toLong().toDouble()) num.toLong().toString()
         else num.toString().trimEnd('0').trimEnd('.')
+    }
+
+    /**
+     * MangaTaro reports untitled chapters with the literal placeholder "N/A".
+     * Treat it (and blank) as "no title" so the app renders a clean
+     * "Chapter N" instead of "Chapter N: N/A".
+     */
+    private fun cleanTitle(raw: String): String {
+        val t = raw.trim()
+        return if (t.isBlank() || t.equals("N/A", ignoreCase = true)) "" else t
     }
 
     // ---------- HTTP ----------
